@@ -1,70 +1,244 @@
-# Getting Started with Create React App
+# Page Selector Component
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, accessible React component for selecting multiple pages with a clean and intuitive user interface. Built with React and styled using design tokens for consistency and maintainability.
+
+## Features
+
+- ✅ **Interactive Checkboxes**: Custom checkbox component with hover, pressed, and checked states
+- ✅ **Select All Functionality**: Toggle all pages with a single click
+- ✅ **Individual Page Selection**: Select or deselect individual pages
+- ✅ **Accessible**: Keyboard navigation support and ARIA attributes
+- ✅ **Responsive Design**: Clean, modern UI with consistent spacing and typography
+- ✅ **Design Token System**: Centralized design values for easy customization
+- ✅ **Reusable Components**: Modular component architecture
+
+## Project Structure
+
+```
+page-selector-component/
+├── public/
+│   └── check.svg              # Checkmark icon
+├── src/
+│   ├── components/
+│   │   ├── Button.js         # Reusable button component
+│   │   ├── Checkbox.js       # Custom checkbox component
+│   │   ├── Divider.js        # Horizontal divider component
+│   │   └── PageItem.js       # Page item with checkbox
+│   ├── constants/
+│   │   └── designTokens.js   # Design tokens (colors, spacing, sizes)
+│   ├── styles/
+│   │   └── commonStyles.js   # Reusable style objects
+│   ├── App.js                # Main page selection component
+│   └── index.js              # Application entry point
+└── package.json
+```
+
+## Components
+
+### PageSelectionComponent
+
+The main component that manages page selection state and renders the UI.
+
+**Props:** None (manages internal state)
+
+**Usage:**
+```jsx
+import PageSelectionComponent from './App';
+
+function App() {
+  return <PageSelectionComponent />;
+}
+```
+
+### Button
+
+A reusable button component with interactive states (default, hover, pressed).
+
+**Props:**
+- `children` (ReactNode): Button content
+- `onClick` (Function): Click handler
+- `className` (string, optional): Additional CSS classes
+- `...props`: Other button props
+
+**Usage:**
+```jsx
+import Button from './components/Button';
+
+<Button onClick={handleClick}>
+  Done
+</Button>
+```
+
+### Checkbox
+
+A custom checkbox component with multiple states and keyboard support.
+
+**Props:**
+- `checked` (boolean, default: false): Checked state
+- `indeterminate` (boolean, default: false): Indeterminate state
+- `onChange` (Function): Change handler, receives new checked state
+- `className` (string, optional): Additional CSS classes
+- `...props`: Other div props
+
+**Usage:**
+```jsx
+import Checkbox from './components/Checkbox';
+
+<Checkbox 
+  checked={isChecked} 
+  onChange={(checked) => setIsChecked(checked)} 
+/>
+```
+
+### PageItem
+
+A page item component that combines a label with a checkbox.
+
+**Props:**
+- `label` (string): Page label text
+- `checked` (boolean): Checkbox checked state
+- `onClick` (Function): Click handler
+- `noBottomPadding` (boolean, default: false): Remove bottom padding
+
+**Usage:**
+```jsx
+import PageItem from './components/PageItem';
+
+<PageItem 
+  label="Page 1" 
+  checked={true} 
+  onClick={handleToggle} 
+/>
+```
+
+### Divider
+
+A horizontal divider component for separating sections.
+
+**Props:**
+- `noBottomPadding` (boolean, default: false): Remove bottom padding
+
+**Usage:**
+```jsx
+import Divider from './components/Divider';
+
+<Divider />
+```
+
+## Design Tokens
+
+All design values are centralized in `src/constants/designTokens.js`:
+
+### Colors
+- Background colors (primary, secondary)
+- Border colors (light, gray, grayHover)
+- Text colors
+- Button colors (default, hover, pressed)
+- Checkbox colors (checked, checkedPressed)
+
+### Spacing
+- Container padding
+- Item padding (top, bottom, left, right)
+- Line padding
+- Button area padding
+
+### Sizes
+- Container dimensions
+- Item dimensions
+- Checkbox dimensions
+- Button dimensions
+- Border radius values
+
+### Typography
+- Font family (Montserrat)
+- Font size
+- Font weight
+- Line height
+- Letter spacing
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd page-selector-component
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm start
+```
+
+The application will open at [http://localhost:3000](http://localhost:3000)
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Runs the app in development mode. Open [http://localhost:3000](http://localhost:3000) to view it in your browser. The page will reload when you make changes.
 
 ### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode.
 
 ### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Builds the app for production to the `build` folder. The build is optimized and minified for best performance.
 
 ### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Note: This is a one-way operation!** Ejects from Create React App, giving you full control over the build configuration.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Customization
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Modifying Colors
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Edit `src/constants/designTokens.js`:
 
-## Learn More
+```javascript
+export const COLORS = {
+  background: {
+    primary: '#FFFFFF',
+    secondary: '#F5F5F5',
+  },
+  // ... modify other colors
+};
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Modifying Spacing
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Adjust spacing values in `src/constants/designTokens.js`:
 
-### Code Splitting
+```javascript
+export const SPACING = {
+  itemPaddingLeft: '22px',
+  itemPaddingRight: '15px',
+  // ... modify other spacing values
+};
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Modifying Component Styles
 
-### Analyzing the Bundle Size
+Edit the style objects in `src/styles/commonStyles.js` or modify individual component styles directly.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Browser Support
 
-### Making a Progressive Web App
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Technologies Used
 
-### Advanced Configuration
+- **React** 19.2.0
+- **React DOM** 19.2.0
+- **Create React App** 5.0.1
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## License
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is private and not licensed for public use.
